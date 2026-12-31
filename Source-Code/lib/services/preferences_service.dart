@@ -2,14 +2,16 @@ import 'dart:convert';
 
 import '../core/storage_keys.dart';
 import '../models/user_preferences.dart';
+import 'repositories.dart';
 import 'storage_service.dart';
 
 /// Persists [UserPreferences] offline using [StorageService].
-class PreferencesService {
+class PreferencesService implements PreferencesRepository {
   const PreferencesService({this.storage});
 
   final StorageService? storage;
 
+  @override
   Future<UserPreferences> load() async {
     final activeStorage = storage ?? await _tryCreateStorage();
     if (activeStorage == null) return const UserPreferences();
@@ -24,6 +26,7 @@ class PreferencesService {
     }
   }
 
+  @override
   Future<void> save(UserPreferences preferences) async {
     final activeStorage = storage ?? await _tryCreateStorage();
     if (activeStorage == null) return;
@@ -33,6 +36,7 @@ class PreferencesService {
     );
   }
 
+  @override
   Future<UserPreferences> reset() async {
     const defaults = UserPreferences();
     await save(defaults);

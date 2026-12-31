@@ -1,8 +1,12 @@
 import '../models/safety_lesson.dart';
+import 'repositories.dart';
 
 /// Offline bundled library of simple, illustrated school safety lessons.
-class EducationService {
+class EducationService implements EducationRepository {
   const EducationService();
+
+  @override
+  Future<List<SafetyLesson>> fetchLessons() async => getLessons();
 
   List<SafetyLesson> getLessons() {
     return const [

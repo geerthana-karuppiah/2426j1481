@@ -1,11 +1,15 @@
 import '../models/emergency_contact.dart';
+import 'repositories.dart';
 
 /// Provides clearly labeled sample emergency contacts for SchoolSafe demos.
 ///
 /// Replace these placeholder entries with your school's verified numbers
 /// before deploying for real campus use.
-class ContactService {
+class ContactService implements ContactRepository {
   const ContactService();
+
+  @override
+  Future<List<EmergencyContact>> fetchContacts() async => getSampleContacts();
 
   List<EmergencyContact> getSampleContacts() {
     return const [

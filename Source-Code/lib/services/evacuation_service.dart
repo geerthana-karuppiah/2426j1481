@@ -1,8 +1,15 @@
 import '../models/evacuation_plan.dart';
+import 'repositories.dart';
 
 /// Provides offline bundled school assembly points and emergency evacuation plans.
-class EvacuationService {
+class EvacuationService implements EvacuationRepository {
   const EvacuationService();
+
+  @override
+  Future<List<AssemblyPoint>> fetchAssemblyPoints() async => getAssemblyPoints();
+
+  @override
+  Future<List<EvacuationPlan>> fetchEvacuationPlans() async => getEvacuationPlans();
 
   List<AssemblyPoint> getAssemblyPoints() {
     return const [

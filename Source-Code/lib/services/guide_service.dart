@@ -1,9 +1,13 @@
 import '../models/safety_guide.dart';
+import 'repositories.dart';
 
 /// Provides offline bundled safety guidance for fire, earthquake, flood,
 /// severe weather, and other common school emergencies.
-class GuideService {
+class GuideService implements GuideRepository {
   const GuideService();
+
+  @override
+  Future<List<SafetyGuide>> fetchGuides() async => getGuides();
 
   List<SafetyGuide> getGuides() {
     return const [

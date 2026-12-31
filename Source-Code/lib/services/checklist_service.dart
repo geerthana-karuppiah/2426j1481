@@ -1,9 +1,10 @@
 import '../core/storage_keys.dart';
 import '../models/checklist_item.dart';
+import 'repositories.dart';
 import 'storage_service.dart';
 
 /// Provides default school emergency checklist tasks and offline completion persistence.
-class ChecklistService {
+class ChecklistService implements ChecklistRepository {
   const ChecklistService({this.storage});
 
   final StorageService? storage;
@@ -103,6 +104,7 @@ class ChecklistService {
     ];
   }
 
+  @override
   Future<List<ChecklistItem>> loadItems() async {
     final defaults = getDefaultItems();
     final activeStorage = storage ?? await _tryCreateStorage();
@@ -116,6 +118,7 @@ class ChecklistService {
         .toList(growable: false);
   }
 
+  @override
   Future<void> saveCompletedIds(Set<String> completedIds) async {
     final activeStorage = storage ?? await _tryCreateStorage();
     if (activeStorage == null) return;
@@ -125,6 +128,7 @@ class ChecklistService {
     );
   }
 
+  @override
   Future<void> resetAll() => saveCompletedIds(<String>{});
 
   Future<StorageService?> _tryCreateStorage() async {

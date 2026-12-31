@@ -1,11 +1,15 @@
 import '../models/floor_map.dart';
+import 'repositories.dart';
 
 /// Provides clearly labeled sample floor plans for SchoolSafe demos.
 ///
 /// Replace these schematic layouts with verified architectural floor plans
 /// and exact equipment locations before real-world deployment.
-class FloorMapService {
+class FloorMapService implements FloorMapRepository {
   const FloorMapService();
+
+  @override
+  Future<List<SchoolFloorPlan>> fetchFloorPlans() async => getSampleFloorPlans();
 
   List<SchoolFloorPlan> getSampleFloorPlans() {
     return const [

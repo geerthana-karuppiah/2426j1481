@@ -1,14 +1,16 @@
 import '../core/storage_keys.dart';
 import '../models/mock_drill.dart';
+import 'repositories.dart';
 import 'storage_service.dart';
 
 /// Provides offline mock evacuation drill scenarios and persists completion
 /// summaries locally using [StorageService].
-class DrillService {
+class DrillService implements DrillRepository {
   const DrillService({this.storage});
 
   final StorageService? storage;
 
+  @override
   List<MockDrillScenario> getScenarios() {
     return const [
       MockDrillScenario(
@@ -153,6 +155,7 @@ class DrillService {
     ];
   }
 
+  @override
   Future<List<DrillCompletionSummary>> loadHistory() async {
     final activeStorage = storage ?? await _tryCreateStorage();
     if (activeStorage == null) return const [];
@@ -166,6 +169,7 @@ class DrillService {
     }
   }
 
+  @override
   Future<List<DrillCompletionSummary>> saveSummary(
     DrillCompletionSummary summary,
   ) async {
