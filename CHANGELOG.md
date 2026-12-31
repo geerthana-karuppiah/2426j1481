@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7aefc81] - 2026-12-31 15:24:12 IST
+
+- **Progression**: `41d5f46` --> `7ffaba9` --> `7aefc81`
+- **Old Commit Hash**: `41d5f46`
+- **New Commit Hash**: `7aefc81`
+- **Timestamp (IST)**: `2026-12-31 15:24:12 IST`
+- **Commit Message**: `test(offline): add offline readiness checker, card, and persistence tests`
+
+### Progression Summary
+Scanned `Source-Code/lib/` and confirmed zero HTTP, network, or remote image/font dependencies exist in the application code.
+Added `OfflineReadinessService` (`Source-Code/lib/services/offline_readiness_service.dart`) and reusable `OfflineReadinessCard` to verify essential guides, evacuation plans, assembly zones, checklist tasks, and sample contacts offline.
+Created `Source-Code/test/offline_readiness_test.dart` covering offline content availability, simulated-restart persistence for checklist/preferences/state, and deep search/filtering.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__15-00-16.log` (1 byte, last modified `2026-12-31 15:00:16`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [41d5f46] - 2026-12-31 15:14:56 IST
 
 - **Progression**: `b48e005` --> `e1ac32b` --> `41d5f46`
