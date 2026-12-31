@@ -1,15 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/user_preferences.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/common/responsive_layout.dart';
 import '../widgets/safety/school_safe_logo.dart';
 import 'checklist_screen.dart';
+import 'emergency_contacts_screen.dart';
 import 'evacuation_screen.dart';
+import 'floor_map_screen.dart';
 import 'home_screen.dart';
+import 'mock_drill_screen.dart';
 import 'profile_screen.dart';
 import 'safety_guides_screen.dart';
+import 'safety_library_screen.dart';
 
 /// Root 5-tab SchoolSafe navigation shell that adapts seamlessly between
 /// a bottom [NavigationBar] on mobile and a side [NavigationRail] on wide web/tablet screens.
@@ -19,11 +24,19 @@ class SchoolSafeShell extends StatefulWidget {
     this.initialTab = SchoolSafeTab.home,
     this.isDarkMode = false,
     this.onToggleTheme,
+    this.checklistCompleted = 0,
+    this.checklistTotal = 12,
+    this.onChecklistProgressChanged,
+    this.onPreferencesChanged,
   });
 
   final SchoolSafeTab initialTab;
   final bool isDarkMode;
   final VoidCallback? onToggleTheme;
+  final int checklistCompleted;
+  final int checklistTotal;
+  final void Function(int completed, int total)? onChecklistProgressChanged;
+  final ValueChanged<UserPreferences>? onPreferencesChanged;
 
   @override
   State<SchoolSafeShell> createState() => _SchoolSafeShellState();
@@ -60,6 +73,12 @@ class _SchoolSafeShellState extends State<SchoolSafeShell>
     _fadeController.forward(from: 0.0);
   }
 
+  void _pushScreen(Widget screen) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => screen),
+    );
+  }
+
   @override
   void dispose() {
     _fadeController.dispose();
@@ -77,12 +96,15 @@ class _SchoolSafeShellState extends State<SchoolSafeShell>
     final pages = <Widget>[
       HomeScreen(
         isDarkMode: widget.isDarkMode,
+        checklistCompleted: widget.checklistCompleted,
+        checklistTotal: widget.checklistTotal,
         onToggleTheme: widget.onToggleTheme,
-        onEmergencyContacts: () => _selectTab(SchoolSafeTab.guides),
-        onReportIncident: () => _selectTab(SchoolSafeTab.evacuation),
-        onOpenIncidents: () => _selectTab(SchoolSafeTab.evacuation),
+        onEmergencyContacts: () =>
+            _pushScreen(const EmergencyContactsScreen()),
+        onReportIncident: () => _pushScreen(const MockDrillScreen()),
+        onOpenIncidents: () => _pushScreen(const FloorMapScreen()),
         onOpenChecklist: () => _selectTab(SchoolSafeTab.checklist),
-        onOpenGuide: () => _selectTab(SchoolSafeTab.guides),
+        onOpenGuide: () => _pushScreen(const SafetyLibraryScreen()),
       ),
       EvacuationScreen(
         onOpenGuides: () => _selectTab(SchoolSafeTab.guides),
@@ -90,10 +112,12 @@ class _SchoolSafeShellState extends State<SchoolSafeShell>
       const SafetyGuidesScreen(),
       ChecklistScreen(
         onOpenGuides: () => _selectTab(SchoolSafeTab.guides),
+        onProgressChanged: widget.onChecklistProgressChanged,
       ),
       ProfileScreen(
         isDarkMode: widget.isDarkMode,
         onToggleTheme: widget.onToggleTheme,
+        onPreferencesChanged: widget.onPreferencesChanged,
       ),
     ];
 

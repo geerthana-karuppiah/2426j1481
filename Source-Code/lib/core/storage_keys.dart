@@ -5,4 +5,5 @@ abstract final class StorageKeys {
   static const drillHistory = 'school_safe_drill_history';
   static const userPreferences = 'school_safe_user_preferences';
   static const themeMode = 'school_safe_theme_mode';
+  static const onboardingComplete = 'school_safe_onboarding_complete';
 }
