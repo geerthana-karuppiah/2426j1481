@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a5cc9e6] - 2026-12-31 13:09:24 IST
+
+- **Progression**: `7970dcc` --> `1057684` --> `a5cc9e6`
+- **Old Commit Hash**: `7970dcc`
+- **New Commit Hash**: `a5cc9e6`
+- **Timestamp (IST)**: `2026-12-31 13:09:24 IST`
+- **Commit Message**: `feat(navigation): add 5-tab SchoolSafe bottom navigation shell and tab screens`
+
+### Progression Summary
+Added `SchoolSafeTab` and `AppRoutes` definitions in `Source-Code/lib/routes/app_routes.dart` for `Home`, `Evacuation`, `Guides`, `Checklist`, and `Profile`.
+Created `SchoolSafeShell` using `IndexedStack` and a `0.6 -> 1.0` `FadeTransition` (`220ms`) to preserve tab state and ensure smooth switching.
+Added `EvacuationScreen`, `SafetyGuidesScreen`, `ChecklistScreen`, and `ProfileScreen` styled with the SchoolSafe design system and wired dashboard actions to tabs.
+Left existing `app.dart` and `guide_screen.dart` untouched, and noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1 byte, last modified `2026-12-31 13:00:00`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [7970dcc] - 2026-12-31 13:04:44 IST
 
 - **Progression**: `cc3558f` --> `b72dbf8` --> `7970dcc`
