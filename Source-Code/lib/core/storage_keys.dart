@@ -2,5 +2,6 @@
 abstract final class StorageKeys {
   static const checklistCompletedIds = 'school_safe_checklist_completed_ids';
   static const checklistCustomItems = 'school_safe_checklist_custom_items';
+  static const drillHistory = 'school_safe_drill_history';
   static const themeMode = 'school_safe_theme_mode';
 }
