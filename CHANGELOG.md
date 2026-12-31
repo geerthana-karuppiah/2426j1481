@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7970dcc] - 2026-12-31 13:04:44 IST
+
+- **Progression**: `cc3558f` --> `b72dbf8` --> `7970dcc`
+- **Old Commit Hash**: `cc3558f`
+- **New Commit Hash**: `7970dcc`
+- **Timestamp (IST)**: `2026-12-31 13:04:44 IST`
+- **Commit Message**: `feat(dashboard): add SchoolSafe home dashboard with status banner and metrics`
+
+### Progression Summary
+Added `EmergencyBanner` in `Source-Code/lib/widgets/safety/emergency_banner.dart` supporting `allClear`, `advisory`, and `emergency` postures with gradient status styling.
+Created `MetricTile` in `Source-Code/lib/widgets/safety/metric_tile.dart` for reusable rounded overview cards with icon chips, values, labels, and captions.
+Built `HomeScreen` in `Source-Code/lib/screens/home_screen.dart` combining the SchoolSafe header, emergency banner, 2x2 safety overview metrics, quick actions, and important safety info cards.
+Left existing template files untouched and noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1 byte, last modified `2026-12-31 13:00:00`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [cc3558f] - 2026-12-31 12:58:59 IST
 
 - **Progression**: `3cf45dc` --> `dca25c4` --> `cc3558f`
