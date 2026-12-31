@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3cf45dc] - 2026-12-31 12:55:24 IST
+
+- **Progression**: `770b206` --> `1f1593d` --> `3cf45dc`
+- **Old Commit Hash**: `770b206`
+- **New Commit Hash**: `3cf45dc`
+- **Timestamp (IST)**: `2026-12-31 12:55:24 IST`
+- **Commit Message**: `feat(ui): add SchoolSafe shield logo and animated splash screen`
+
+### Progression Summary
+Added the reusable `SchoolSafeLogo` widget in `Source-Code/lib/widgets/safety/school_safe_logo.dart` featuring a layered Navy Blue shield mark and Safety Orange check badge.
+Built `SplashScreen` in `Source-Code/lib/screens/splash_screen.dart` with a navy gradient backdrop, staggered logo/wordmark/footer animations, and a Safety Orange loading bar.
+Implemented a smooth `PageRouteBuilder` fade-and-scale transition with configurable timing and clean `Timer`/`AnimationController` disposal.
+Left existing `app.dart` and `app_theme.dart` untouched pending wiring confirmation, and noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__12-01-52.log` (333 bytes, last modified `2026-12-31 12:02:01`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [770b206] - 2026-12-31 12:49:19 IST
 
 - **Progression**: `a169b2a` --> `770b206`
