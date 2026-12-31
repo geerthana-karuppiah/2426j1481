@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [982732c] - 2026-12-31 14:53:41 IST
+
+- **Progression**: `03a7b6e` --> `d42ef5a` --> `982732c`
+- **Old Commit Hash**: `03a7b6e`
+- **New Commit Hash**: `982732c`
+- **Timestamp (IST)**: `2026-12-31 14:53:41 IST`
+- **Commit Message**: `feat(map): add interactive sample school floor map with exits and legend`
+
+### Progression Summary
+Added `MapElementType`, `FloorMapZone`, `FloorMapMarker`, `MapPoint`, and `SchoolFloorPlan` models in `Source-Code/lib/models/floor_map.dart`.
+Created `FloorMapService` in `Source-Code/lib/services/floor_map_service.dart` with clearly labeled Ground Floor and First Floor sample layouts including classrooms, exits, staircases, fire extinguishers, and assembly area.
+Built reusable zoomable `SchoolFloorMapView` (`CustomPainter` + `InteractiveViewer`) with a `SAMPLE MAP — NOT TO SCALE` watermark, compass, and layer visibility toggles.
+Added responsive `FloorMapScreen` with disclaimer banner, floor switcher, layer chips, tapped element inspector, summary counts, and legend; noted `flutter analyze`/`flutter test` could not run (`flutter` not on `PATH`).
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__14-02-17.log` (68 bytes, last modified `2026-12-31 14:02:17`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [03a7b6e] - 2026-12-31 14:48:40 IST
 
 - **Progression**: `06e1084` --> `554ebf9` --> `03a7b6e`
