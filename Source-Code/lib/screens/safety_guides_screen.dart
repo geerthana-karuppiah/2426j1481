@@ -5,6 +5,7 @@ import '../services/guide_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_icons.dart';
 import '../theme/app_spacing.dart';
+import '../utils/safety_search.dart';
 import '../widgets/common/app_card.dart';
 import '../widgets/common/empty_state.dart';
 import '../widgets/common/responsive_layout.dart';
@@ -43,18 +44,11 @@ class _SafetyGuidesScreenState extends State<SafetyGuidesScreen> {
     super.dispose();
   }
 
-  List<SafetyGuide> get _filteredGuides {
-    final normalized = _query.trim().toLowerCase();
-    return _allGuides.where((guide) {
-      final matchesCategory =
-          _selectedCategory == null || guide.category == _selectedCategory;
-      final matchesQuery = normalized.isEmpty ||
-          guide.title.toLowerCase().contains(normalized) ||
-          guide.summary.toLowerCase().contains(normalized) ||
-          guide.category.label.toLowerCase().contains(normalized);
-      return matchesCategory && matchesQuery;
-    }).toList(growable: false);
-  }
+  List<SafetyGuide> get _filteredGuides => SafetySearch.filterGuides(
+        _allGuides,
+        query: _query,
+        category: _selectedCategory,
+      );
 
   void _clearFilters() {
     setState(() {

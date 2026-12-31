@@ -7,4 +7,5 @@ export 'floor_map.dart';
 export 'mock_drill.dart';
 export 'safety_guide.dart';
 export 'safety_lesson.dart';
+export 'search_result.dart';
 export 'user_preferences.dart';
