@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c6a8339] - 2026-12-31 14:12:33 IST
+
+- **Progression**: `7d15d21` --> `002093b` --> `c6a8339`
+- **Old Commit Hash**: `7d15d21`
+- **New Commit Hash**: `c6a8339`
+- **Timestamp (IST)**: `2026-12-31 14:12:33 IST`
+- **Commit Message**: `feat(guides): add searchable offline safety guides for school emergencies`
+
+### Progression Summary
+Added `GuideCategory` and `SafetyGuide` models with JSON serialization in `Source-Code/lib/models/safety_guide.dart`.
+Created `GuideService` in `Source-Code/lib/services/guide_service.dart` bundling 8 offline guides: fire, earthquake, flood, severe weather, medical, campus lockdown, chemical spill, and power outage.
+Upgraded `SafetyGuidesScreen` with live search, category filter chips, responsive grid cards, empty-state reset, and a pushed `SafetyGuideDetailScreen` with Do/Don't lists and key safety notes.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__14-02-17.log` (68 bytes, last modified `2026-12-31 14:02:17`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [7d15d21] - 2026-12-31 13:20:21 IST
 
 - **Progression**: `ca3a71a` --> `4635196` --> `7d15d21`
