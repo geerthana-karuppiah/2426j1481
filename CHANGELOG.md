@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5caa78a] - 2026-12-31 15:00:32 IST
+
+- **Progression**: `3cd18c2` --> `63a61c8` --> `5caa78a`
+- **Old Commit Hash**: `3cd18c2`
+- **New Commit Hash**: `5caa78a`
+- **Timestamp (IST)**: `2026-12-31 15:00:32 IST`
+- **Commit Message**: `feat(profile): add settings screen with role, notifications, accessibility, and app info`
+
+### Progression Summary
+Added `StorageKeys.userPreferences` in `Source-Code/lib/core/storage_keys.dart` and created `UserRole` and `UserPreferences` models with JSON serialization in `Source-Code/lib/models/user_preferences.dart`.
+Created `PreferencesService` in `Source-Code/lib/services/preferences_service.dart` providing offline `load()`, `save()`, and `reset()` persistence.
+Upgraded `ProfileScreen` with a navy identity header, user role selection, dark mode toggle, notification preferences, accessibility options, app info metadata, About dialog, and Reset confirmation.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__15-00-16.log` (1 byte, last modified `2026-12-31 15:00:16`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [3cd18c2] - 2026-12-31 14:57:16 IST
 
 - **Progression**: `982732c` --> `a64550e` --> `3cd18c2`
