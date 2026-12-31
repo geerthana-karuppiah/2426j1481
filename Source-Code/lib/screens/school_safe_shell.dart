@@ -2,14 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_spacing.dart';
+import '../widgets/common/responsive_layout.dart';
+import '../widgets/safety/school_safe_logo.dart';
 import 'checklist_screen.dart';
 import 'evacuation_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'safety_guides_screen.dart';
 
-/// Root 5-tab SchoolSafe navigation shell with smooth animated transitions
-/// and preserved tab state via [IndexedStack].
+/// Root 5-tab SchoolSafe navigation shell that adapts seamlessly between
+/// a bottom [NavigationBar] on mobile and a side [NavigationRail] on wide web/tablet screens.
 class SchoolSafeShell extends StatefulWidget {
   const SchoolSafeShell({
     super.key,
@@ -65,7 +68,11 @@ class _SchoolSafeShellState extends State<SchoolSafeShell>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final safety = context.safetyColors;
+    final useRail = context.useNavigationRail;
+    final extendedRail = context.screenWidth >= AppBreakpoints.desktop;
 
     final pages = <Widget>[
       HomeScreen(
@@ -90,14 +97,82 @@ class _SchoolSafeShellState extends State<SchoolSafeShell>
       ),
     ];
 
-    return Scaffold(
-      body: FadeTransition(
-        opacity: _fadeAnimation,
-        child: IndexedStack(
-          index: _selectedIndex,
-          children: pages,
-        ),
+    final content = FadeTransition(
+      opacity: _fadeAnimation,
+      child: IndexedStack(
+        index: _selectedIndex,
+        children: pages,
       ),
+    );
+
+    if (useRail) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _selectedIndex,
+              extended: extendedRail,
+              backgroundColor: colorScheme.surface,
+              indicatorColor: colorScheme.secondaryContainer,
+              selectedIconTheme: IconThemeData(color: colorScheme.secondary),
+              unselectedIconTheme:
+                  IconThemeData(color: colorScheme.onSurfaceVariant),
+              leading: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  extendedRail ? AppSpacing.md : 0,
+                  AppSpacing.lg,
+                  extendedRail ? AppSpacing.md : 0,
+                  AppSpacing.xl,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SchoolSafeLogo(size: 40),
+                    if (extendedRail) ...[
+                      const SizedBox(width: AppSpacing.md),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'School',
+                              style: TextStyle(color: colorScheme.onSurface),
+                            ),
+                            const TextSpan(
+                              text: 'Safe',
+                              style: TextStyle(color: AppColors.safetyOrange),
+                            ),
+                          ],
+                        ),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              onDestinationSelected: (index) {
+                _selectTab(SchoolSafeTab.values[index]);
+              },
+              destinations: SchoolSafeTab.values
+                  .map(
+                    (tab) => NavigationRailDestination(
+                      icon: Icon(tab.icon),
+                      selectedIcon: Icon(tab.selectedIcon),
+                      label: Text(tab.label),
+                    ),
+                  )
+                  .toList(growable: false),
+            ),
+            VerticalDivider(width: 1, thickness: 1, color: safety.border),
+            Expanded(child: content),
+          ],
+        ),
+      );
+    }
+
+    return Scaffold(
+      body: content,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(

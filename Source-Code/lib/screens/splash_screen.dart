@@ -180,9 +180,12 @@ class _SplashScreenState extends State<SplashScreen>
           ),
           // Foreground content
           SafeArea(
-            child: Padding(
-              padding: AppSpacing.pagePadding,
-              child: Column(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: Padding(
+                  padding: AppSpacing.pagePadding,
+                  child: Column(
                 children: [
                   const Spacer(flex: 3),
                   FadeTransition(
@@ -280,6 +283,8 @@ class _SplashScreenState extends State<SplashScreen>
                     ),
                   ),
                 ],
+              ),
+            ),
               ),
             ),
           ),

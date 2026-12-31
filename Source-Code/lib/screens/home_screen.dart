@@ -4,14 +4,15 @@ import '../theme/app_colors.dart';
 import '../theme/app_icons.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/common/app_card.dart';
+import '../widgets/common/responsive_layout.dart';
 import '../widgets/common/section_header.dart';
 import '../widgets/common/status_badge.dart';
 import '../widgets/safety/emergency_banner.dart';
 import '../widgets/safety/metric_tile.dart';
 import '../widgets/safety/school_safe_logo.dart';
 
-/// Main SchoolSafe dashboard displaying live campus emergency status,
-/// safety overview metrics, quick actions, and key safety information.
+/// Responsive SchoolSafe dashboard displaying emergency status, overview metrics,
+/// quick actions, and important safety information across mobile and web.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
@@ -62,258 +63,245 @@ class HomeScreen extends StatelessWidget {
         : ((checklistCompleted / checklistTotal) * 100).round();
 
     return SafeArea(
-      child: ListView(
-        padding: AppSpacing.pagePadding,
-        children: [
-          // Top header
-          Row(
+      child: SingleChildScrollView(
+        child: ResponsiveContainer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SchoolSafeLogo(size: 44),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
+              // Top header
+              Row(
+                children: [
+                  const SchoolSafeLogo(size: 44),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
                           TextSpan(
-                            text: 'School',
-                            style: TextStyle(color: colorScheme.onSurface),
+                            children: [
+                              TextSpan(
+                                text: 'School',
+                                style: TextStyle(color: colorScheme.onSurface),
+                              ),
+                              const TextSpan(
+                                text: 'Safe',
+                                style: TextStyle(color: AppColors.safetyOrange),
+                              ),
+                            ],
                           ),
-                          const TextSpan(
-                            text: 'Safe',
-                            style: TextStyle(color: AppColors.safetyOrange),
+                          style: textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
                           ),
-                        ],
-                      ),
-                      style: textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+                        ),
+                        Text(
+                          'Campus Safety Dashboard',
+                          style: textTheme.bodySmall,
+                        ),
+                      ],
                     ),
-                    Text(
-                      'Campus Safety Dashboard',
-                      style: textTheme.bodySmall,
+                  ),
+                  const StatusBadge(
+                    label: 'Offline',
+                    tone: StatusBadgeTone.safe,
+                    icon: AppIcons.safe,
+                  ),
+                  if (onToggleTheme != null) ...[
+                    const SizedBox(width: AppSpacing.xs),
+                    IconButton(
+                      tooltip: isDarkMode
+                          ? 'Switch to light theme'
+                          : 'Switch to dark theme',
+                      onPressed: onToggleTheme,
+                      icon: Icon(
+                        isDarkMode ? AppIcons.themeLight : AppIcons.themeDark,
+                        size: AppIconSize.md,
+                      ),
                     ),
                   ],
-                ),
+                ],
               ),
-              const StatusBadge(
-                label: 'Offline',
-                tone: StatusBadgeTone.safe,
-                icon: AppIcons.safe,
+              const SizedBox(height: AppSpacing.xl),
+
+              // Emergency status banner
+              EmergencyBanner(
+                level: statusLevel,
+                title: statusTitle,
+                subtitle: statusSubtitle,
+                actionLabel: 'Emergency Contacts',
+                onAction: onEmergencyContacts ?? onOpenGuide,
               ),
-              if (onToggleTheme != null) ...[
-                const SizedBox(width: AppSpacing.xs),
-                IconButton(
-                  tooltip: isDarkMode
-                      ? 'Switch to light theme'
-                      : 'Switch to dark theme',
-                  onPressed: onToggleTheme,
-                  icon: Icon(
-                    isDarkMode ? AppIcons.themeLight : AppIcons.themeDark,
-                    size: AppIconSize.md,
+              const SizedBox(height: AppSpacing.xxl),
+
+              // School safety overview metrics
+              const SectionHeader(
+                title: 'Safety Overview',
+                subtitle: 'Snapshot of current campus readiness',
+              ),
+              const SizedBox(height: AppSpacing.md),
+              ResponsiveGrid(
+                mobileColumns: 2,
+                tabletColumns: 2,
+                desktopColumns: 4,
+                desktopBreakpoint: 860,
+                children: [
+                  MetricTile(
+                    icon: AppIcons.incidentsFilled,
+                    iconColor: openIncidentCount > 0
+                        ? safety.warning
+                        : colorScheme.secondary,
+                    iconBackground: openIncidentCount > 0
+                        ? safety.warningContainer
+                        : colorScheme.secondaryContainer,
+                    value: '$openIncidentCount',
+                    label: 'Open Incidents',
+                    caption: openIncidentCount == 0
+                        ? 'No active reports'
+                        : 'Needs review',
+                    onTap: onOpenIncidents,
                   ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xl),
+                  MetricTile(
+                    icon: AppIcons.checklistFilled,
+                    iconColor: safety.safe,
+                    iconBackground: safety.safeContainer,
+                    value: '$checklistPercent%',
+                    label: 'Checklist',
+                    caption: '$checklistCompleted of $checklistTotal completed',
+                    onTap: onOpenChecklist,
+                  ),
+                  MetricTile(
+                    icon: AppIcons.contacts,
+                    iconColor: safety.info,
+                    iconBackground: safety.infoContainer,
+                    value: '$contactCount',
+                    label: 'Key Contacts',
+                    caption: 'Saved offline',
+                    onTap: onEmergencyContacts ?? onOpenGuide,
+                  ),
+                  MetricTile(
+                    icon: AppIcons.security,
+                    iconColor: colorScheme.primary,
+                    iconBackground: colorScheme.primaryContainer,
+                    value: drillStatus,
+                    label: 'Drill Status',
+                    caption: 'Procedures available',
+                    onTap: onOpenGuide,
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xxl),
 
-          // Emergency status banner
-          EmergencyBanner(
-            level: statusLevel,
-            title: statusTitle,
-            subtitle: statusSubtitle,
-            actionLabel: 'Emergency Contacts',
-            onAction: onEmergencyContacts ?? onOpenGuide,
-          ),
-          const SizedBox(height: AppSpacing.xxl),
+              // Quick actions
+              const SectionHeader(
+                title: 'Quick Actions',
+                subtitle: 'Reach core safety tools in one tap',
+              ),
+              const SizedBox(height: AppSpacing.md),
+              ResponsiveGrid(
+                mobileColumns: 2,
+                tabletColumns: 2,
+                desktopColumns: 4,
+                desktopBreakpoint: 860,
+                children: [
+                  _QuickActionCard(
+                    icon: AppIcons.add,
+                    iconColor: AppColors.white,
+                    iconBackground: AppColors.safetyOrange,
+                    title: 'Report Incident',
+                    subtitle: 'Log a hazard',
+                    onTap: onReportIncident ?? onOpenIncidents,
+                  ),
+                  _QuickActionCard(
+                    icon: AppIcons.phone,
+                    iconColor: safety.emergency,
+                    iconBackground: safety.emergencyContainer,
+                    title: 'Emergency Call',
+                    subtitle: 'Key contacts',
+                    onTap: onEmergencyContacts ?? onOpenGuide,
+                  ),
+                  _QuickActionCard(
+                    icon: AppIcons.checklistFilled,
+                    iconColor: safety.safe,
+                    iconBackground: safety.safeContainer,
+                    title: 'Safety Checklist',
+                    subtitle: 'Daily checks',
+                    onTap: onOpenChecklist,
+                  ),
+                  _QuickActionCard(
+                    icon: AppIcons.guideFilled,
+                    iconColor: safety.info,
+                    iconBackground: safety.infoContainer,
+                    title: 'Safety Guide',
+                    subtitle: 'Offline steps',
+                    onTap: onOpenGuide,
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xxl),
 
-          // School safety overview metrics
-          const SectionHeader(
-            title: 'Safety Overview',
-            subtitle: 'Snapshot of current campus readiness',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: MetricTile(
-                  icon: AppIcons.incidentsFilled,
-                  iconColor: openIncidentCount > 0
-                      ? safety.warning
-                      : colorScheme.secondary,
-                  iconBackground: openIncidentCount > 0
-                      ? safety.warningContainer
-                      : colorScheme.secondaryContainer,
-                  value: '$openIncidentCount',
-                  label: 'Open Incidents',
-                  caption: openIncidentCount == 0
-                      ? 'No active reports'
-                      : 'Needs review',
-                  onTap: onOpenIncidents,
-                ),
+              // Important safety information
+              SectionHeader(
+                title: 'Important Safety Info',
+                subtitle: 'Keep key locations and reminders visible',
+                actionLabel: onOpenGuide != null ? 'View Guide' : null,
+                onAction: onOpenGuide,
               ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: MetricTile(
-                  icon: AppIcons.checklistFilled,
-                  iconColor: safety.safe,
-                  iconBackground: safety.safeContainer,
-                  value: '$checklistPercent%',
-                  label: 'Checklist',
-                  caption: '$checklistCompleted of $checklistTotal completed',
-                  onTap: onOpenChecklist,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: MetricTile(
-                  icon: AppIcons.contacts,
-                  iconColor: safety.info,
-                  iconBackground: safety.infoContainer,
-                  value: '$contactCount',
-                  label: 'Key Contacts',
-                  caption: 'Saved offline',
-                  onTap: onEmergencyContacts ?? onOpenGuide,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: MetricTile(
-                  icon: AppIcons.security,
-                  iconColor: colorScheme.primary,
-                  iconBackground: colorScheme.primaryContainer,
-                  value: drillStatus,
-                  label: 'Drill Status',
-                  caption: 'Procedures available',
-                  onTap: onOpenGuide,
-                ),
+              const SizedBox(height: AppSpacing.md),
+              ResponsiveGrid(
+                mobileColumns: 1,
+                tabletColumns: 2,
+                desktopColumns: 2,
+                tabletBreakpoint: 700,
+                children: [
+                  _SafetyInfoTile(
+                    icon: AppIcons.evacuation,
+                    iconColor: AppColors.safetyOrange,
+                    iconBackground: colorScheme.secondaryContainer,
+                    title: 'Primary Assembly Point',
+                    description:
+                        'North Playground (near Main Gate). Use the nearest marked exit during evacuation.',
+                    badgeLabel: 'Evacuation',
+                    badgeTone: StatusBadgeTone.accent,
+                    onTap: onOpenGuide,
+                  ),
+                  _SafetyInfoTile(
+                    icon: AppIcons.medical,
+                    iconColor: safety.emergency,
+                    iconBackground: safety.emergencyContainer,
+                    title: 'First-Aid & Medical Room',
+                    description:
+                        'Located on the Ground Floor, Block A beside the school reception desk.',
+                    badgeLabel: 'Medical',
+                    badgeTone: StatusBadgeTone.emergency,
+                    onTap: onOpenGuide,
+                  ),
+                  _SafetyInfoTile(
+                    icon: AppIcons.fire,
+                    iconColor: safety.warning,
+                    iconBackground: safety.warningContainer,
+                    title: 'Fire Safety Reminder',
+                    description:
+                        'Keep corridors, stairwells, and extinguisher stations clear at all times.',
+                    badgeLabel: 'Reminder',
+                    badgeTone: StatusBadgeTone.warning,
+                    onTap: onOpenChecklist,
+                  ),
+                  _SafetyInfoTile(
+                    icon: AppIcons.info,
+                    iconColor: safety.info,
+                    iconBackground: safety.infoContainer,
+                    title: 'Offline Ready Notice',
+                    description:
+                        'Safety guides and saved data stay available locally without mobile data or Wi-Fi.',
+                    badgeLabel: 'Offline',
+                    badgeTone: StatusBadgeTone.info,
+                    onTap: onOpenGuide,
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xxl),
-
-          // Quick actions
-          const SectionHeader(
-            title: 'Quick Actions',
-            subtitle: 'Reach core safety tools in one tap',
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickActionCard(
-                  icon: AppIcons.add,
-                  iconColor: AppColors.white,
-                  iconBackground: AppColors.safetyOrange,
-                  title: 'Report Incident',
-                  subtitle: 'Log a hazard',
-                  onTap: onReportIncident ?? onOpenIncidents,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: _QuickActionCard(
-                  icon: AppIcons.phone,
-                  iconColor: safety.emergency,
-                  iconBackground: safety.emergencyContainer,
-                  title: 'Emergency Call',
-                  subtitle: 'Key contacts',
-                  onTap: onEmergencyContacts ?? onOpenGuide,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickActionCard(
-                  icon: AppIcons.checklistFilled,
-                  iconColor: safety.safe,
-                  iconBackground: safety.safeContainer,
-                  title: 'Safety Checklist',
-                  subtitle: 'Daily checks',
-                  onTap: onOpenChecklist,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: _QuickActionCard(
-                  icon: AppIcons.guideFilled,
-                  iconColor: safety.info,
-                  iconBackground: safety.infoContainer,
-                  title: 'Safety Guide',
-                  subtitle: 'Offline steps',
-                  onTap: onOpenGuide,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.xxl),
-
-          // Important safety information
-          SectionHeader(
-            title: 'Important Safety Info',
-            subtitle: 'Keep key locations and reminders visible',
-            actionLabel: onOpenGuide != null ? 'View Guide' : null,
-            onAction: onOpenGuide,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _SafetyInfoTile(
-            icon: AppIcons.evacuation,
-            iconColor: AppColors.safetyOrange,
-            iconBackground: colorScheme.secondaryContainer,
-            title: 'Primary Assembly Point',
-            description:
-                'North Playground (near Main Gate). Use the nearest marked exit during evacuation.',
-            badgeLabel: 'Evacuation',
-            badgeTone: StatusBadgeTone.accent,
-            onTap: onOpenGuide,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _SafetyInfoTile(
-            icon: AppIcons.medical,
-            iconColor: safety.emergency,
-            iconBackground: safety.emergencyContainer,
-            title: 'First-Aid & Medical Room',
-            description:
-                'Located on the Ground Floor, Block A beside the school reception desk.',
-            badgeLabel: 'Medical',
-            badgeTone: StatusBadgeTone.emergency,
-            onTap: onOpenGuide,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _SafetyInfoTile(
-            icon: AppIcons.fire,
-            iconColor: safety.warning,
-            iconBackground: safety.warningContainer,
-            title: 'Fire Safety Reminder',
-            description:
-                'Keep corridors, stairwells, and extinguisher stations clear at all times.',
-            badgeLabel: 'Reminder',
-            badgeTone: StatusBadgeTone.warning,
-            onTap: onOpenChecklist,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _SafetyInfoTile(
-            icon: AppIcons.info,
-            iconColor: safety.info,
-            iconBackground: safety.infoContainer,
-            title: 'Offline Ready Notice',
-            description:
-                'Safety guides and saved data stay available locally without mobile data or Wi-Fi.',
-            badgeLabel: 'Offline',
-            badgeTone: StatusBadgeTone.info,
-            onTap: onOpenGuide,
-          ),
-        ],
+        ),
       ),
     );
   }
