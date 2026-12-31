@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3cd18c2] - 2026-12-31 14:57:16 IST
+
+- **Progression**: `982732c` --> `a64550e` --> `3cd18c2`
+- **Old Commit Hash**: `982732c`
+- **New Commit Hash**: `3cd18c2`
+- **Timestamp (IST)**: `2026-12-31 14:57:16 IST`
+- **Commit Message**: `feat(drill): add mock evacuation drill module with checklist and summary`
+
+### Progression Summary
+Added `StorageKeys.drillHistory` in `Source-Code/lib/core/storage_keys.dart` and created `DrillType`, `DrillTask`, `MockDrillScenario`, and `DrillCompletionSummary` models in `Source-Code/lib/models/mock_drill.dart`.
+Created `DrillService` in `Source-Code/lib/services/drill_service.dart` bundling 3 practice scenarios (fire, earthquake, severe weather) with offline completion history storage.
+Built responsive 3-phase `MockDrillScreen` with briefing instructions, participant stepper, live stopwatch, interactive participation checklist, facilitator notes, and saved completion summary.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__14-02-17.log` (68 bytes, last modified `2026-12-31 14:02:17`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [982732c] - 2026-12-31 14:53:41 IST
 
 - **Progression**: `03a7b6e` --> `d42ef5a` --> `982732c`
