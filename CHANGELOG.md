@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [41d5f46] - 2026-12-31 15:14:56 IST
+
+- **Progression**: `b48e005` --> `e1ac32b` --> `41d5f46`
+- **Old Commit Hash**: `b48e005`
+- **New Commit Hash**: `41d5f46`
+- **Timestamp (IST)**: `2026-12-31 15:14:56 IST`
+- **Commit Message**: `feat(persistence): hydrate and persist checklist, preferences, and theme on startup`
+
+### Progression Summary
+Added `StorageKeys.onboardingComplete` and built `AppStateController` (`ChangeNotifier`) in `Source-Code/lib/providers/app_state_controller.dart` to hydrate and persist checklist counts, user preferences, theme mode, and onboarding state locally.
+Created root `SchoolSafeApp` in `Source-Code/lib/school_safe_app.dart` applying persisted theme, live `largeText` scaling, `reduceMotion` transitions, and startup routing.
+Updated `main.dart` to initialize `StorageService` before launching `SchoolSafeApp`, and wired `SchoolSafeShell` to live checklist/preferences callbacks and pushed module screens (contacts, floor map, library, mock drill).
+Left starter `app.dart` untouched for `widget_test.dart` compatibility; noted `flutter analyze`/`flutter test` could not run (`flutter` not on `PATH`).
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__15-00-16.log` (1 byte, last modified `2026-12-31 15:00:16`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [b48e005] - 2026-12-31 15:12:21 IST
 
 - **Progression**: `93a09f5` --> `b992507` --> `b48e005`
