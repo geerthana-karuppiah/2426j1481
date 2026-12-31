@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ca3a71a] - 2026-12-31 13:15:56 IST
+
+- **Progression**: `a5cc9e6` --> `afe69e6` --> `ca3a71a`
+- **Old Commit Hash**: `a5cc9e6`
+- **New Commit Hash**: `ca3a71a`
+- **Timestamp (IST)**: `2026-12-31 13:15:56 IST`
+- **Commit Message**: `feat(responsive): adapt all SchoolSafe screens for mobile and web`
+
+### Progression Summary
+Added `ResponsiveContainer`, `ResponsiveGrid`, `AppBreakpoints`, and `ResponsiveContext` helpers in `Source-Code/lib/widgets/common/responsive_layout.dart`.
+Updated `SchoolSafeShell` to switch automatically from bottom `NavigationBar` on mobile to a side `NavigationRail` on wide web/tablet screens (`>= 800px`, extended at `>= 1120px`).
+Wrapped `HomeScreen`, `WelcomeScreen`, `EvacuationScreen`, `SafetyGuidesScreen`, `ChecklistScreen`, `ProfileScreen`, and `SplashScreen` with max-width containers and adaptive column grids.
+Left starter template files untouched and noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1 byte, last modified `2026-12-31 13:00:00`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [a5cc9e6] - 2026-12-31 13:09:24 IST
 
 - **Progression**: `7970dcc` --> `1057684` --> `a5cc9e6`
