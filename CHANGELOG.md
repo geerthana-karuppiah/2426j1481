@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c14bba8] - 2026-12-31 14:17:30 IST
+
+- **Progression**: `c6a8339` --> `b91c4b2` --> `c14bba8`
+- **Old Commit Hash**: `c6a8339`
+- **New Commit Hash**: `c14bba8`
+- **Timestamp (IST)**: `2026-12-31 14:17:30 IST`
+- **Commit Message**: `feat(checklist): add interactive emergency checklist with progress and offline storage`
+
+### Progression Summary
+Added `StorageKeys` in `Source-Code/lib/core/storage_keys.dart` and `StorageService` in `Source-Code/lib/services/storage_service.dart` wrapping `shared_preferences` with an in-memory test factory.
+Created `ChecklistCategory` and `ChecklistItem` models in `Source-Code/lib/models/checklist_item.dart` and `ChecklistService` with 12 default emergency tasks and offline completion persistence.
+Upgraded `ChecklistScreen` with checkboxes, live completion percentage, animated progress bar, category counts, critical indicators, Mark All Done, and confirmation-guarded Reset.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__14-02-17.log` (68 bytes, last modified `2026-12-31 14:02:17`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [c6a8339] - 2026-12-31 14:12:33 IST
 
 - **Progression**: `7d15d21` --> `002093b` --> `c6a8339`
