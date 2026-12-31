@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7d15d21] - 2026-12-31 13:20:21 IST
+
+- **Progression**: `ca3a71a` --> `4635196` --> `7d15d21`
+- **Old Commit Hash**: `ca3a71a`
+- **New Commit Hash**: `7d15d21`
+- **Timestamp (IST)**: `2026-12-31 13:20:21 IST`
+- **Commit Message**: `feat(evacuation): add emergency plans, assembly points, and step-by-step instructions`
+
+### Progression Summary
+Added `AssemblyPoint`, `EvacuationStep`, `EvacuationScenario`, and `EvacuationPlan` models with JSON serialization in `Source-Code/lib/models/evacuation_plan.dart`.
+Created `EvacuationService` in `Source-Code/lib/services/evacuation_service.dart` supplying 3 assembly zones and 4 complete offline emergency procedures.
+Upgraded `EvacuationScreen` with scenario selector chips, a navy hero summary card with live progress, interactive checkable steps, responsive assembly point cards, and reminders.
+Noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1 byte, last modified `2026-12-31 13:00:00`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [ca3a71a] - 2026-12-31 13:15:56 IST
 
 - **Progression**: `a5cc9e6` --> `afe69e6` --> `ca3a71a`
