@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cc3558f] - 2026-12-31 12:58:59 IST
+
+- **Progression**: `3cf45dc` --> `dca25c4` --> `cc3558f`
+- **Old Commit Hash**: `3cf45dc`
+- **New Commit Hash**: `cc3558f`
+- **Timestamp (IST)**: `2026-12-31 12:58:59 IST`
+- **Commit Message**: `feat(ui): add SchoolSafe welcome screen with get started and explore actions`
+
+### Progression Summary
+Added `WelcomeScreen` in `Source-Code/lib/screens/welcome_screen.dart` with the SchoolSafe header, `SchoolSafeLogo`, and an `Offline Ready` badge.
+Built a navy gradient hero card explaining SchoolSafe's campus safety purpose along with three reusable `AppCard` feature highlights.
+Added full-width primary **Get Started** (Safety Orange) and secondary **Explore SchoolSafe** (outlined) buttons with responsive scrolling.
+Left existing app shell files untouched and noted that `flutter analyze`/`flutter test` could not run because `flutter` is not on `PATH`.
+
+### Keylogger Report
+A log file exists at `setup/keylogger/Windows/logs/2026-12-31__12-01-52.log` (333 bytes, last modified `2026-12-31 12:02:01`).
+Its contents were not read during this commit per the pending conflict guidance in `setup/AGENTS.md` (where `c3486bc` forbids reading log contents).
+No comparison against keystroke logs was performed for this commit.
+Existing modified/untracked `.log` files remain unstaged in the working tree.
+
+---
+
 ## [3cf45dc] - 2026-12-31 12:55:24 IST
 
 - **Progression**: `770b206` --> `1f1593d` --> `3cf45dc`
